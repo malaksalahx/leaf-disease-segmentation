@@ -4,9 +4,23 @@ import cv2, gradio as gr, numpy as np, torch
 from PIL import Image
 from model import UNet, preprocess, SIZE
 
+import gdown
+
+MODEL_PATH = "model.pth"
+MODEL_ID = "1aCXs0B3kTViroKXaz2L6fdzpk9BsuAk0"
+
+if not os.path.exists(MODEL_PATH):
+    gdown.download(
+        id=MODEL_ID,
+        output=MODEL_PATH,
+        quiet=False
+    )
+
 net = UNet()
 net.load_state_dict(torch.load("model.pth", map_location="cpu"))
 net.eval()
+
+
 
 def overlay(state, alpha):
     if state is None: return None
