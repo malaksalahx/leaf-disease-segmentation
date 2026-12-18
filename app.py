@@ -71,4 +71,7 @@ with gr.Blocks(title="Leaf disease segmentation") as demo:
     btn.click(run, [inp, alpha], [orig, over, mask, info, dl, state])
     alpha.change(overlay, [state, alpha], over)
 
-demo.launch()
+demo.launch(
+    server_name="0.0.0.0",
+    server_port=int(os.environ.get("PORT", 7860))
+)
